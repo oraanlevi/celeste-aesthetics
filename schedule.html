@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book an Appointment | CÉLESTE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Manrope:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    .book-page{
+      background:#ffffff;
+      padding:calc(var(--nav-h) + 100px) 0 100px;
+    }
+    .book-inner{
+      max-width:960px;margin:0 auto;padding:0 56px;
+    }
+
+    /* ── HEADER ── */
+    .book-header{margin-bottom:64px}
+    .book-label{
+      font-family:'Manrope',sans-serif;font-size:9px;letter-spacing:0.45em;
+      text-transform:uppercase;color:#C8A97A;margin-bottom:16px;display:block;
+    }
+    .book-title{
+      font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,64px);
+      font-weight:300;color:#0F0F0F;line-height:1.08;
+    }
+    .book-title em{font-style:italic;color:#C8A97A}
+
+    /* ── STEP ── */
+    .book-step{margin-bottom:72px}
+    .step-title{
+      font-family:'Manrope',sans-serif;font-size:18px;font-weight:400;
+      color:#0F0F0F;margin-bottom:28px;letter-spacing:0.02em;
+    }
+
+    /* ── PROVIDER CARDS ── */
+    .providers-grid{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+    }
+    .provider-card{
+      border:1px solid #E6E0D4;padding:28px 20px 24px;text-align:center;
+      cursor:pointer;transition:border-color 0.25s,background 0.25s,transform 0.2s;
+      position:relative;display:flex;flex-direction:column;align-items:center;
+    }
+    .provider-card:hover{border-color:#C8A97A;background:#FDFAF6;transform:translateY(-2px)}
+    .provider-card.selected{border-color:#C8A97A;background:#FDFAF6}
+    .provider-card.selected::after{
+      content:'✓';position:absolute;top:12px;right:14px;
+      font-family:'Manrope',sans-serif;font-size:9px;color:#C8A97A;
+    }
+    .recommend-eyebrow{
+      font-family:'Manrope',sans-serif;font-size:8px;letter-spacing:0.4em;
+      text-transform:uppercase;color:#C8A97A;margin-bottom:12px;
+    }
+    .provider-avatar{
+      width:56px;height:56px;border-radius:50%;
+      background:linear-gradient(135deg,#EDE8E0,#DDD4C8);
+      border:1px solid #D9CBBA;
+      margin:0 auto 16px;
+      display:flex;align-items:center;justify-content:center;
+      font-family:'Manrope',sans-serif;font-size:13px;font-weight:400;
+      color:#6B5F54;letter-spacing:0.05em;
+    }
+    .provider-name{
+      font-family:'Manrope',sans-serif;font-size:13px;font-weight:400;
+      color:#0F0F0F;margin-bottom:6px;line-height:1.3;
+    }
+    .provider-role{
+      font-family:'Manrope',sans-serif;font-size:8px;letter-spacing:0.25em;
+      text-transform:uppercase;color:#C8A97A;margin-bottom:10px;
+    }
+    .provider-spec{
+      font-family:'Manrope',sans-serif;font-size:11px;font-weight:300;
+      color:#9A8E84;line-height:1.55;
+    }
+    .provider-profile-link{
+      font-family:'Manrope',sans-serif;font-size:9px;letter-spacing:0.2em;
+      text-transform:uppercase;color:#C8A97A;text-decoration:none;
+      margin-top:14px;display:inline-block;
+      transition:opacity 0.2s;
+    }
+    .provider-profile-link:hover{opacity:0.65}
+
+    /* ── CALENDAR ── */
+    .calendar-wrap{
+      display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;
+    }
+    .calendar{border:1px solid #E6E0D4;padding:28px}
+    .cal-nav{
+      display:flex;align-items:center;justify-content:space-between;
+      margin-bottom:24px;
+    }
+    .cal-month{
+      font-family:'Manrope',sans-serif;font-size:14px;font-weight:400;
+      letter-spacing:0.08em;color:#0F0F0F;
+    }
+    .cal-arrow{
+      background:none;border:1px solid #E6E0D4;width:32px;height:32px;
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;color:#6B5F54;font-size:14px;transition:all 0.2s;
+    }
+    .cal-arrow:hover{border-color:#C8A97A;color:#C8A97A}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+    .cal-day-name{
+      font-family:'Manrope',sans-serif;font-size:9px;letter-spacing:0.15em;
+      text-transform:uppercase;color:#B8AC9E;text-align:center;padding:6px 0;
+    }
+    .cal-day{
+      font-family:'Manrope',sans-serif;font-size:12px;font-weight:300;
+      color:#0F0F0F;text-align:center;padding:8px 4px;
+      cursor:pointer;transition:all 0.15s;border-radius:0;
+      border:1px solid transparent;
+    }
+    .cal-day:hover:not(.empty):not(.past){background:#FDFAF6;border-color:#C8A97A;color:#C8A97A}
+    .cal-day.selected{background:#0F0F0F;color:#ffffff}
+    .cal-day.today{color:#C8A97A;font-weight:500}
+    .cal-day.past{color:#D0C8C0;cursor:default}
+    .cal-day.empty{cursor:default}
+
+    /* ── TIME SLOTS ── */
+    .time-slots{display:flex;flex-direction:column;gap:0}
+    .time-slot-label{
+      font-family:'Manrope',sans-serif;font-size:9px;letter-spacing:0.3em;
+      text-transform:uppercase;color:#B8AC9E;margin-bottom:16px;margin-top:24px;
+    }
+    .time-slot-label:first-child{margin-top:0}
+    .slots-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+    .slot{
+      font-family:'Manrope',sans-serif;font-size:11px;font-weight:300;
+      letter-spacing:0.06em;color:#3A332C;
+      border:1px solid #E6E0D4;padding:10px 16px;
+      cursor:pointer;transition:all 0.15s;
+    }
+    .slot:hover{border-color:#C8A97A;color:#C8A97A}
+    .slot.selected{background:#0F0F0F;color:#ffffff;border-color:#0F0F0F}
+    .slot.unavailable{color:#D0C8C0;border-color:#F0EDE3;cursor:default;pointer-events:none}
+
+    /* ── CONFIRM FORM ── */
+    .confirm-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .confirm-grid .full{grid-column:1/-1}
+    .form-label{
+      display:block;font-family:'Manrope',sans-serif;font-size:9px;font-weight:400;
+      letter-spacing:0.25em;text-transform:uppercase;color:#7A6E62;margin-bottom:8px;
+    }
+    .form-input,.form-textarea{
+      width:100%;padding:14px 0;background:transparent;border:none;
+      border-bottom:1px solid #0F0F0F;font-family:'Manrope',sans-serif;
+      font-size:13px;font-weight:300;color:#0F0F0F;outline:none;
+      transition:border-color 0.2s;border-radius:0;
+    }
+    .form-input:focus,.form-textarea:focus{border-color:#C8A97A}
+    .form-textarea{height:72px;resize:none}
+
+    /* ── CUSTOM DROPDOWN ── */
+    .custom-select{position:relative;user-select:none;}
+    .cs-trigger{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 0;border-bottom:1px solid #0F0F0F;
+      cursor:pointer;transition:border-color 0.2s;
+    }
+    .cs-trigger:hover,.custom-select.open .cs-trigger{border-color:#C8A97A}
+    .cs-value{
+      font-family:'Manrope',sans-serif;font-size:13px;font-weight:300;
+      color:#B8AC9E;transition:color 0.2s;
+    }
+    .cs-value.chosen{color:#0F0F0F}
+    .cs-icon{
+      width:16px;height:16px;position:relative;flex-shrink:0;
+      transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    .cs-icon::before,.cs-icon::after{
+      content:'';position:absolute;background:#C8A97A;
+      top:50%;left:50%;border-radius:2px;
+    }
+    .cs-icon::before{width:8px;height:1px;transform:translate(-50%,-50%) rotate(45deg);margin-left:-2px}
+    .cs-icon::after{width:8px;height:1px;transform:translate(-50%,-50%) rotate(-45deg);margin-left:2px}
+    .custom-select.open .cs-icon{transform:rotate(180deg)}
+
+    .cs-panel{
+      position:absolute;top:calc(100% + 2px);left:0;right:0;
+      background:#ffffff;
+      box-shadow:0 8px 48px rgba(15,15,15,0.1),0 2px 12px rgba(15,15,15,0.06);
+      z-index:100;
+      max-height:0;overflow:hidden;
+      transition:max-height 0.35s cubic-bezier(0.4,0,0.2,1),
+                 opacity 0.25s ease,transform 0.3s cubic-bezier(0.4,0,0.2,1);
+      opacity:0;transform:translateY(-6px);
+    }
+    .custom-select.open .cs-panel{
+      max-height:320px;opacity:1;transform:translateY(0);overflow-y:auto;
+    }
+    .cs-panel::-webkit-scrollbar{width:3px}
+    .cs-panel::-webkit-scrollbar-track{background:transparent}
+    .cs-panel::-webkit-scrollbar-thumb{background:#E6E0D4}
+    .cs-option{
+      font-family:'Manrope',sans-serif;font-size:13px;font-weight:300;
+      color:#3A332C;padding:14px 20px;cursor:pointer;
+      transition:background 0.15s,color 0.15s;
+      border-bottom:1px solid #F5F2EE;display:flex;align-items:center;
+      justify-content:space-between;
+    }
+    .cs-option:last-child{border-bottom:none}
+    .cs-option:hover{background:#FDFAF6;color:#0F0F0F}
+    .cs-option.selected{color:#C8A97A}
+    .cs-option.selected::after{
+      content:'✦';font-size:8px;color:#C8A97A;
+    }
+    .cs-placeholder{
+      font-family:'Manrope',sans-serif;font-size:11px;font-weight:300;
+      letter-spacing:0.1em;color:#B8AC9E;
+      padding:10px 20px 6px;text-transform:uppercase;font-size:9px;letter-spacing:0.3em;
+      border-bottom:1px solid #F5F2EE;
+    }
+
+    /* ── BOOKING SUMMARY ── */
+    .booking-summary{
+      border:1px solid #E6E0D4;padding:28px;margin-bottom:32px;
+      background:#FDFAF6;
+    }
+    .summary-title{
+      font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;
+      color:#0F0F0F;margin-bottom:20px;
+    }
+    .summary-row{
+      display:flex;justify-content:space-between;align-items:baseline;
+      padding:10px 0;border-bottom:1px solid #E6E0D4;
+    }
+    .summary-row:last-child{border-bottom:none}
+    .summary-key{
+      font-family:'Manrope',sans-serif;font-size:9px;letter-spacing:0.2em;
+      text-transform:uppercase;color:#B8AC9E;
+    }
+    .summary-val{
+      font-family:'Manrope',sans-serif;font-size:12px;font-weight:300;
+      color:#0F0F0F;
+    }
+    .summary-val.empty{color:#D0C8C0;font-style:italic}
+
+    .form-submit{
+      width:100%;padding:17px;background:#0F0F0F;color:#F8F7F0;
+      border:none;font-family:'Manrope',sans-serif;font-size:10px;
+      font-weight:400;letter-spacing:0.25em;text-transform:uppercase;
+      cursor:pointer;transition:background 0.2s;margin-top:8px;
+    }
+    .form-submit:hover{background:#C8A97A}
+    .form-privacy{
+      font-family:'Manrope',sans-serif;font-size:11px;
+      color:#B8AC9E;margin-top:14px;text-align:center;
+    }
+
+    @media(max-width:900px){
+      .book-inner{padding:0 24px}
+      .providers-grid{grid-template-columns:repeat(3,1fr);}
+      .calendar-wrap{grid-template-columns:1fr}
+      .confirm-grid{grid-template-columns:1fr}
+      .confirm-grid .full{grid-column:1}
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo">CÉLESTE</a>
+    <ul class="nav-links">
+      <li><a href="services.html">Treatments</a></li>
+      <li><a href="about.html">Why CÉLESTE</a></li>
+      <li><a href="results.html">Patient Journey</a></li>
+      <li><a href="contact.html">Consultation</a></li>
+    </ul>
+    <a href="schedule.html" class="nav-btn">Book Now</a>
+    <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="services.html">Treatments</a>
+    <a href="about.html">Why CÉLESTE</a>
+    <a href="results.html">Patient Journey</a>
+    <a href="contact.html">Consultation</a>
+    <a href="schedule.html" class="mobile-book">Book an Appointment</a>
+  </div>
+
+  <section class="book-page">
+    <div class="book-inner">
+
+      <div class="book-header">
+        <span class="book-label">Book an Appointment</span>
+        <h1 class="book-title">Reserve your time<br>with <em>Céleste</em></h1>
+      </div>
+
+      <!-- PROVIDER -->
+      <div class="book-step">
+        <div class="step-title">Meet Your <em style="font-family:'Manrope',sans-serif;font-style:normal;color:#C8A97A">Specialist</em></div>
+        <p style="font-family:'Manrope',sans-serif;font-size:13px;font-weight:300;color:#6B5F54;line-height:1.8;margin-bottom:28px;max-width:560px;">Each provider brings a unique expertise, allowing us to create a personalized experience tailored to your goals.</p>
+        <div class="providers-grid">
+
+          <div class="provider-card" onclick="selectProvider(this,'Céleste Recommends')">
+            <div class="recommend-eyebrow">CÉLESTE RECOMMENDS</div>
+            <div class="provider-name" style="font-family:'Manrope',sans-serif;font-style:normal;font-size:14px;font-weight:400;">Match Me With a Specialist</div>
+            <div class="provider-role">Curated Pairing</div>
+            <div class="provider-spec">We'll pair you with the provider best suited to your goals.</div>
+          </div>
+
+          <div class="provider-card" onclick="selectProvider(this,'Dr. Isabelle Morel')">
+            <div class="provider-avatar">IM</div>
+            <div class="provider-name">Dr. Isabelle Morel</div>
+            <div class="provider-role">Medical Director</div>
+            <div class="provider-spec">Facial Balancing &amp; Injectables</div>
+            <a href="team-isabelle.html" class="provider-profile-link" onclick="event.stopPropagation()">View Profile →</a>
+          </div>
+
+          <div class="provider-card" onclick="selectProvider(this,'Emily Laurent')">
+            <div class="provider-avatar">EL</div>
+            <div class="provider-name">Emily Laurent</div>
+            <div class="provider-role">Nurse Practitioner</div>
+            <div class="provider-spec">Lip Enhancement &amp; Soft Volume Restoration</div>
+            <a href="team-emily.html" class="provider-profile-link" onclick="event.stopPropagation()">View Profile →</a>
+          </div>
+
+          <div class="provider-card" onclick="selectProvider(this,'Sofia Navarro')">
+            <div class="provider-avatar">SN</div>
+            <div class="provider-name">Sofia Navarro</div>
+            <div class="provider-role">Aesthetic Nurse</div>
+            <div class="provider-spec">Skin Renewal &amp; Collagen Stimulation</div>
+            <a href="team-sofia.html" class="provider-profile-link" onclick="event.stopPropagation()">View Profile →</a>
+          </div>
+
+          <div class="provider-card" onclick="selectProvider(this,'Claire Dubois')">
+            <div class="provider-avatar">CD</div>
+            <div class="provider-name">Claire Dubois</div>
+            <div class="provider-role">Laser Specialist</div>
+            <div class="provider-spec">Laser Resurfacing &amp; Pigment Correction</div>
+            <a href="team-claire.html" class="provider-profile-link" onclick="event.stopPropagation()">View Profile →</a>
+          </div>
+
+          <div class="provider-card" onclick="selectProvider(this,'Mia Thornton')">
+            <div class="provider-avatar">MT</div>
+            <div class="provider-name">Mia Thornton</div>
+            <div class="provider-role">Lead Aesthetician</div>
+            <div class="provider-spec">Customized Facials &amp; Skin Wellness</div>
+            <a href="team-mia.html" class="provider-profile-link" onclick="event.stopPropagation()">View Profile →</a>
+          </div>
+
+          <div class="provider-card" onclick="selectProvider(this,'Amélie Beaumont')">
+            <div class="provider-avatar">AB</div>
+            <div class="provider-name">Amélie Beaumont</div>
+            <div class="provider-role">Wellness Consultant</div>
+            <div class="provider-spec">Personalized Treatment Planning &amp; Long-Term Care</div>
+            <a href="team-amelie.html" class="provider-profile-link" onclick="event.stopPropagation()">View Profile →</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DATE & TIME -->
+      <div class="book-step">
+        <div class="step-title">Select a date &amp; <em style="font-family:'Manrope',sans-serif;font-style:normal;color:#C8A97A">time</em></div>
+        <div class="calendar-wrap">
+          <div class="calendar">
+            <div class="cal-nav">
+              <button class="cal-arrow" onclick="changeMonth(-1)">&#8592;</button>
+              <span class="cal-month" id="calMonth"></span>
+              <button class="cal-arrow" onclick="changeMonth(1)">&#8594;</button>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+
+          <div class="time-slots" id="timeSlots">
+            <div style="font-family:'Manrope',sans-serif;font-size:12px;font-weight:300;color:#B8AC9E;padding-top:8px;">
+              Select a date to view availability.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DETAILS -->
+      <div class="book-step">
+        <div class="step-title">Your <em style="font-family:'Manrope',sans-serif;font-style:normal;color:#C8A97A">details</em></div>
+
+        <div class="booking-summary" id="bookingSummary">
+          <div class="summary-title">Appointment Summary</div>
+          <div class="summary-row">
+            <span class="summary-key">Provider</span>
+            <span class="summary-val empty" id="sumProvider">Not selected</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-key">Date</span>
+            <span class="summary-val empty" id="sumDate">Not selected</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-key">Time</span>
+            <span class="summary-val empty" id="sumTime">Not selected</span>
+          </div>
+        </div>
+
+        <form id="bookingForm">
+          <div class="confirm-grid">
+            <div>
+              <label class="form-label">First Name</label>
+              <input type="text" class="form-input" placeholder="Sofia" required/>
+            </div>
+            <div>
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-input" placeholder="Martinez" required/>
+            </div>
+            <div>
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-input" placeholder="you@example.com" required/>
+            </div>
+            <div>
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-input" placeholder="(310) 555-0100"/>
+            </div>
+            <div class="full">
+              <label class="form-label">Treatment of Interest</label>
+              <div class="custom-select" id="treatmentSelect">
+                <div class="cs-trigger" onclick="toggleSelect('treatmentSelect')">
+                  <span class="cs-value" id="treatmentVal">Select a service</span>
+                  <span class="cs-icon"></span>
+                </div>
+                <div class="cs-panel">
+                  <div class="cs-placeholder">Services</div>
+                  <div class="cs-option" onclick="pickOption('treatmentSelect','treatmentVal','Botox &amp; Dysport')">Botox &amp; Dysport</div>
+                  <div class="cs-option" onclick="pickOption('treatmentSelect','treatmentVal','Dermal Fillers')">Dermal Fillers</div>
+                  <div class="cs-option" onclick="pickOption('treatmentSelect','treatmentVal','Skin Rejuvenation')">Skin Rejuvenation</div>
+                  <div class="cs-option" onclick="pickOption('treatmentSelect','treatmentVal','Facials &amp; Chemical Peels')">Facials &amp; Chemical Peels</div>
+                  <div class="cs-option" onclick="pickOption('treatmentSelect','treatmentVal','Microneedling')">Microneedling</div>
+                  <div class="cs-option" onclick="pickOption('treatmentSelect','treatmentVal','Laser Treatments')">Laser Treatments</div>
+                  <div class="cs-option" onclick="pickOption('treatmentSelect','treatmentVal','Complimentary Consultation')">Complimentary Consultation</div>
+                  <div class="cs-option" onclick="pickOption('treatmentSelect','treatmentVal','Not sure, I\'d love guidance')">Not sure, I'd love guidance</div>
+                </div>
+              </div>
+            </div>
+            <div class="full">
+              <label class="form-label">Anything we should know?</label>
+              <textarea class="form-textarea" placeholder="Previous treatments, allergies, questions..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="form-submit">Confirm Appointment</button>
+          <p class="form-privacy">We respond within 24 hours to confirm. Your information is private and never shared.</p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <a href="index.html" class="footer-logo-text">Céleste</a>
+    <nav class="footer-nav">
+      <a href="services.html">Treatments</a>
+      <a href="about.html">Why Céleste</a>
+      <a href="results.html">Patient Journey</a>
+      <a href="contact.html">The Atelier</a>
+      <a href="booking.html">The Society</a>
+    </nav>
+    <span class="footer-copy">© 2025 Céleste</span>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script>
+    // ── PROVIDER SELECTION ──
+    let selectedProvider = '';
+    function selectProvider(card, name) {
+      document.querySelectorAll('.provider-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      selectedProvider = name;
+      document.getElementById('sumProvider').textContent = name;
+      document.getElementById('sumProvider').classList.remove('empty');
+    }
+
+    // ── CALENDAR ──
+    const today = new Date();
+    let currentYear = today.getFullYear();
+    let currentMonth = today.getMonth();
+    let selectedDate = null;
+    let selectedTime = '';
+
+    const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const dayNames = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+
+    function renderCalendar() {
+      document.getElementById('calMonth').textContent = monthNames[currentMonth] + ' ' + currentYear;
+      const grid = document.getElementById('calGrid');
+      grid.innerHTML = '';
+      dayNames.forEach(d => {
+        const el = document.createElement('div');
+        el.className = 'cal-day-name';
+        el.textContent = d;
+        grid.appendChild(el);
+      });
+      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      for (let i = 0; i < firstDay; i++) {
+        const el = document.createElement('div');
+        el.className = 'cal-day empty';
+        grid.appendChild(el);
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const el = document.createElement('div');
+        el.className = 'cal-day';
+        el.textContent = d;
+        const thisDate = new Date(currentYear, currentMonth, d);
+        const isToday = d === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear();
+        const isPast = thisDate < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        const isSunday = thisDate.getDay() === 0;
+        if (isToday) el.classList.add('today');
+        if (isPast || isSunday) { el.classList.add('past'); }
+        else {
+          el.addEventListener('click', () => selectDate(el, d));
+          if (selectedDate && selectedDate.getDate() === d && selectedDate.getMonth() === currentMonth && selectedDate.getFullYear() === currentYear) {
+            el.classList.add('selected');
+          }
+        }
+        grid.appendChild(el);
+      }
+    }
+
+    function changeMonth(dir) {
+      currentMonth += dir;
+      if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+      if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+      renderCalendar();
+    }
+
+    function selectDate(el, day) {
+      document.querySelectorAll('.cal-day').forEach(d => d.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedDate = new Date(currentYear, currentMonth, day);
+      const formatted = monthNames[currentMonth] + ' ' + day + ', ' + currentYear;
+      document.getElementById('sumDate').textContent = formatted;
+      document.getElementById('sumDate').classList.remove('empty');
+      renderTimeSlots(selectedDate.getDay());
+      selectedTime = '';
+      document.getElementById('sumTime').textContent = 'Not selected';
+      document.getElementById('sumTime').classList.add('empty');
+    }
+
+    function renderTimeSlots(dayOfWeek) {
+      const isSaturday = dayOfWeek === 6;
+      const morning = isSaturday ? ['10:00 am','10:30 am','11:00 am','11:30 am'] : ['9:00 am','9:30 am','10:00 am','10:30 am','11:00 am','11:30 am'];
+      const afternoon = isSaturday ? ['12:00 pm','12:30 pm','1:00 pm','1:30 pm','2:00 pm','2:30 pm','3:00 pm','3:30 pm'] : ['12:00 pm','12:30 pm','1:00 pm','1:30 pm','2:00 pm','2:30 pm'];
+      const late = isSaturday ? [] : ['3:00 pm','3:30 pm','4:00 pm','4:30 pm','5:00 pm','5:30 pm'];
+      const unavailable = ['9:30 am','11:00 am','1:30 pm','4:00 pm'];
+      const container = document.getElementById('timeSlots');
+      container.innerHTML = '';
+      function buildGroup(label, slots) {
+        if (!slots.length) return;
+        const lbl = document.createElement('div');
+        lbl.className = 'time-slot-label';
+        lbl.textContent = label;
+        container.appendChild(lbl);
+        const row = document.createElement('div');
+        row.className = 'slots-row';
+        slots.forEach(t => {
+          const s = document.createElement('div');
+          s.className = 'slot' + (unavailable.includes(t) ? ' unavailable' : '');
+          s.textContent = t;
+          if (!unavailable.includes(t)) {
+            s.addEventListener('click', () => {
+              document.querySelectorAll('.slot').forEach(x => x.classList.remove('selected'));
+              s.classList.add('selected');
+              selectedTime = t;
+              document.getElementById('sumTime').textContent = t;
+              document.getElementById('sumTime').classList.remove('empty');
+            });
+          }
+          row.appendChild(s);
+        });
+        container.appendChild(row);
+      }
+      buildGroup('Morning', morning);
+      buildGroup('Afternoon', afternoon);
+      if (late.length) buildGroup('Late Afternoon', late);
+    }
+
+    renderCalendar();
+
+    // ── CUSTOM DROPDOWN ──
+    function toggleSelect(id) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.contains('open');
+      document.querySelectorAll('.custom-select.open').forEach(s => s.classList.remove('open'));
+      if (!isOpen) el.classList.add('open');
+    }
+    function pickOption(selectId, valId, value) {
+      const el = document.getElementById(selectId);
+      const valEl = document.getElementById(valId);
+      valEl.textContent = value;
+      valEl.classList.add('chosen');
+      el.querySelectorAll('.cs-option').forEach(o => o.classList.remove('selected'));
+      event.currentTarget.classList.add('selected');
+      el.classList.remove('open');
+    }
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.custom-select')) {
+        document.querySelectorAll('.custom-select.open').forEach(s => s.classList.remove('open'));
+      }
+    });
+
+    // ── FORM ──
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = document.querySelector('.form-submit');
+      btn.textContent = 'Appointment Requested ✓';
+      btn.style.background = '#C8A97A';
+      setTimeout(() => {
+        btn.textContent = 'Confirm Appointment';
+        btn.style.background = '';
+        document.getElementById('bookingForm').reset();
+      }, 3500);
+    });
+  </script>
+</body>
+</html>

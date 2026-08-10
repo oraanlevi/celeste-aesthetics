@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Céleste Society | CÉLESTE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Manrope:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    .membership-page{
+      background:#ffffff;
+      padding:0 0 100px;
+    }
+
+    /* ── FULL BLEED HERO ── */
+    .membership-hero{
+      position:relative;
+      height:100vh;min-height:600px;max-height:860px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;
+      overflow:hidden;
+      margin-bottom:100px;
+    }
+    .membership-hero-img{
+      position:absolute;inset:0;width:100%;height:100%;
+      object-fit:cover;object-position:center;
+      z-index:0;
+    }
+    .membership-hero-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to bottom, rgba(10,22,40,0.35) 0%, rgba(10,22,40,0.6) 100%);
+      z-index:1;
+    }
+    .membership-hero-content{
+      position:relative;z-index:2;
+      padding:0 40px;
+      display:flex;flex-direction:column;align-items:center;
+    }
+    .membership-hero-rule{
+      width:1px;height:48px;background:rgba(200,169,122,0.5);margin-bottom:32px;
+    }
+    .membership-label{
+      font-family:'Manrope',sans-serif;
+      font-size:9px;letter-spacing:0.55em;text-transform:uppercase;
+      color:rgba(200,169,122,0.8);margin-bottom:24px;display:block;
+    }
+    .membership-title{
+      font-family:'Cormorant Garamond',serif;font-size:clamp(52px,8vw,110px);
+      font-weight:300;color:#ffffff;margin-bottom:28px;line-height:1;
+      letter-spacing:-0.01em;
+    }
+    .membership-title em{font-style:italic;color:#C8A97A}
+    .membership-intro{
+      font-family:'Manrope',sans-serif;font-size:13px;font-weight:300;
+      color:rgba(255,255,255,0.6);line-height:1.8;
+      max-width:480px;
+    }
+
+    /* ── BENEFITS LIST ── */
+    .membership-list{
+      display:flex;flex-direction:column;
+      max-width:960px;margin:80px auto 0;padding:0 56px;
+    }
+    .membership-item{
+      display:flex;align-items:baseline;gap:48px;
+      padding:28px 0;border-bottom:1px solid #0F0F0F;
+    }
+    .membership-item:first-child{border-top:1px solid #0F0F0F}
+    .membership-mark{
+      font-family:'Manrope',sans-serif;font-size:9px;font-weight:400;
+      letter-spacing:0.35em;color:#C8A97A;flex-shrink:0;width:220px;
+    }
+    .membership-right{flex:1}
+    .membership-name{
+      font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;
+      font-style:italic;color:#0F0F0F;margin-bottom:6px;
+    }
+    .membership-desc{
+      font-family:'Manrope',sans-serif;font-size:13px;font-weight:300;
+      color:#6B5F54;line-height:1.75;
+    }
+
+    /* ── APPLY FORM ── */
+    .membership-form-wrap{
+      max-width:960px;margin:80px auto 0;padding:0 56px;
+      display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;
+    }
+    .membership-form-left{}
+    .membership-form-title{
+      font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);
+      font-weight:300;color:#0F0F0F;margin-bottom:16px;line-height:1.1;
+    }
+    .membership-form-title em{font-style:italic;color:#C8A97A}
+    .membership-form-note{
+      font-family:'Manrope',sans-serif;font-size:13px;font-weight:300;
+      color:#6B5F54;line-height:1.8;margin-bottom:40px;
+    }
+    .membership-contact-detail{margin-bottom:28px}
+    .membership-contact-label{
+      font-family:'Manrope',sans-serif;font-size:9px;letter-spacing:0.3em;
+      text-transform:uppercase;color:#C8A97A;margin-bottom:6px;
+    }
+    .membership-contact-value{
+      font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;
+      color:#0F0F0F;line-height:1.5;
+    }
+    .membership-form-right{}
+    .mem-form{display:flex;flex-direction:column;gap:0}
+    .mem-form-group{margin-bottom:24px}
+    .form-label{
+      display:block;font-family:'Manrope',sans-serif;
+      font-size:9px;font-weight:400;letter-spacing:0.25em;text-transform:uppercase;
+      color:#7A6E62;margin-bottom:8px;
+    }
+    .form-input,.form-select,.form-textarea{
+      width:100%;padding:14px 0;
+      background:transparent;border:none;
+      border-bottom:1px solid #0F0F0F;
+      font-family:'Manrope',sans-serif;font-size:13px;font-weight:300;
+      color:#0F0F0F;outline:none;
+      transition:border-color 0.2s;border-radius:0;
+      appearance:none;
+    }
+    .form-input:focus,.form-select:focus,.form-textarea:focus{border-color:#C8A97A}
+    .form-textarea{height:80px;resize:none}
+    .form-submit{
+      margin-top:16px;padding:17px 48px;width:100%;
+      background:#0F0F0F;color:#F8F7F0;
+      border:none;font-family:'Manrope',sans-serif;
+      font-size:10px;font-weight:400;letter-spacing:0.25em;
+      text-transform:uppercase;cursor:pointer;
+      transition:background 0.2s;
+    }
+    .form-submit:hover{background:#C8A97A}
+    .form-privacy{
+      font-family:'Manrope',sans-serif;font-size:11px;
+      color:#B8AC9E;margin-top:14px;text-align:center;
+    }
+
+    /* ── SOCIETY PHILOSOPHY ── */
+    .society-philosophy{
+      background:#F8F7F0;
+      padding:120px 0;
+    }
+    .society-phil-inner{
+      max-width:960px;margin:0 auto;padding:0 56px;
+    }
+    .society-phil-split{
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:80px;align-items:start;
+    }
+    .society-phil-eyebrow{
+      font-family:'Manrope',sans-serif;
+      font-size:9px;letter-spacing:0.45em;text-transform:uppercase;
+      color:#C8A97A;margin-bottom:20px;display:block;
+    }
+    .society-phil-title{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(32px,4vw,52px);
+      font-weight:300;color:#0F0F0F;line-height:1.1;
+    }
+    .society-phil-title em{font-style:italic;color:#C8A97A}
+    .society-phil-body{
+      font-family:'Manrope',sans-serif;
+      font-size:13px;font-weight:300;
+      color:#3A332C;line-height:1.9;
+      margin-bottom:20px;
+    }
+    .society-phil-body:last-child{margin-bottom:0}
+    .society-phil-scarcity{
+      margin-top:32px;padding-top:32px;
+      border-top:1px solid rgba(15,15,15,0.1);
+      color:#6B5F54;font-style:italic;
+    }
+
+    /* ── SOCIETY INTERSTITIAL ── */
+    .society-interstitial{
+      background:#ffffff;
+      padding:80px 0;
+      border-top:1px solid rgba(15,15,15,0.08);
+      border-bottom:1px solid rgba(15,15,15,0.08);
+    }
+    .society-interstitial-inner{
+      max-width:680px;margin:0 auto;padding:0 56px;
+      text-align:center;
+    }
+    .society-interstitial-text{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(24px,3vw,38px);
+      font-weight:300;font-style:italic;
+      color:#0F0F0F;line-height:1.4;
+    }
+    .society-interstitial-text em{color:#C8A97A}
+
+    /* ── SOCIETY LONG VIEW ── */
+    .society-longview{
+      background:#0F0F0F;
+      padding:120px 0;
+    }
+    .society-longview-inner{
+      max-width:960px;margin:0 auto;padding:0 56px;
+    }
+    .society-longview-eyebrow{
+      font-family:'Manrope',sans-serif;
+      font-size:9px;letter-spacing:0.45em;text-transform:uppercase;
+      color:rgba(200,169,122,0.6);margin-bottom:20px;display:block;
+    }
+    .society-longview-title{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(32px,4vw,52px);
+      font-weight:300;color:#F0E6D0;line-height:1.1;
+      margin-bottom:72px;
+    }
+    .society-longview-title em{font-style:italic;color:#C8A97A}
+    .society-longview-years{
+      display:grid;grid-template-columns:repeat(3,1fr);
+      gap:0;
+      border-top:1px solid rgba(200,169,122,0.15);
+    }
+    .society-longview-year{
+      padding:48px 48px 0 0;
+      border-right:1px solid rgba(200,169,122,0.15);
+    }
+    .society-longview-year:last-child{
+      border-right:none;padding-right:0;padding-left:48px;
+    }
+    .society-longview-year:nth-child(2){padding-left:48px}
+    .society-longview-year-num{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(18px,2vw,24px);
+      font-weight:300;font-style:italic;
+      color:#C8A97A;display:block;
+      margin-bottom:20px;
+    }
+    .society-longview-year-desc{
+      font-family:'Manrope',sans-serif;
+      font-size:13px;font-weight:300;
+      color:rgba(240,230,208,0.6);line-height:1.9;
+    }
+
+    @media(max-width:768px){
+      .membership-split{grid-template-columns:1fr;padding:0 24px}
+      .membership-list{padding:0 24px}
+      .membership-item{flex-direction:column;gap:12px}
+      .membership-mark{width:auto}
+      .membership-form-wrap{grid-template-columns:1fr;padding:0 24px;gap:48px}
+      .society-phil-inner,.society-longview-inner{padding:0 24px}
+      .society-interstitial-inner{padding:0 24px}
+      .society-phil-split{grid-template-columns:1fr;gap:40px}
+      .society-longview-years{grid-template-columns:1fr;border-top:none}
+      .society-longview-year{
+        padding:32px 0;border-right:none;
+        border-top:1px solid rgba(200,169,122,0.15);
+      }
+      .society-longview-year:last-child{padding-left:0}
+      .society-longview-year:nth-child(2){padding-left:0}
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav nav-over-dark" id="nav">
+    <a href="index.html" class="nav-logo">CÉLESTE</a>
+    <ul class="nav-links">
+      <li><a href="services.html">Treatments</a></li>
+      <li><a href="about.html">Why CÉLESTE</a></li>
+      <li><a href="results.html">Patient Journey</a></li>
+      <li><a href="contact.html">The Atelier</a></li>
+    </ul>
+    <a href="schedule.html" class="nav-btn">Book Now</a>
+    <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="services.html">Treatments</a>
+    <a href="about.html">Why CÉLESTE</a>
+    <a href="results.html">Patient Journey</a>
+    <a href="contact.html">The Atelier</a>
+    <a href="schedule.html" class="mobile-book">Book a Consultation</a>
+  </div>
+
+  <section class="membership-page">
+
+    <div class="membership-hero">
+      <img src="spa.png" alt="The Céleste Society" class="membership-hero-img"/>
+      <div class="membership-hero-overlay"></div>
+      <div class="membership-hero-content">
+        <div class="membership-hero-rule"></div>
+        <span class="membership-label">Exclusive Membership</span>
+        <h1 class="membership-title">The Céleste <em>Society</em></h1>
+        <p class="membership-intro">Society membership is not applied for. It is entered into. A single relationship with a dedicated provider who knows your face not from a chart, but from years of careful attention.</p>
+      </div>
+    </div>
+
+    <!-- SOCIETY PHILOSOPHY -->
+    <section class="society-philosophy">
+      <div class="society-phil-inner">
+        <div class="society-phil-split">
+          <div>
+            <span class="society-phil-eyebrow">On Belonging</span>
+            <h2 class="society-phil-title">There are two kinds<br>of clients at <em>Céleste.</em></h2>
+          </div>
+          <div>
+            <p class="society-phil-body">Those who book appointments. And those who have a provider.</p>
+            <p class="society-phil-body">The Céleste Society exists for the second kind.</p>
+            <p class="society-phil-body">Society membership is not a subscription to services. It is entry into a particular kind of relationship, one that accumulates over years, deepens with each season, and produces results that no single appointment ever could. Your provider does not see you as a returning client. She sees you as a face she has been studying for years.</p>
+            <p class="society-phil-body society-phil-scarcity">We accept a limited number of new members each season. Not as a tactic, because the work requires it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIETY INTERSTITIAL -->
+    <div class="society-interstitial">
+      <div class="society-interstitial-inner">
+        <p class="society-interstitial-text">These are not benefits.<br>They are the <em>terms of a relationship.</em></p>
+      </div>
+    </div>
+
+    <div class="membership-list">
+      <div class="membership-item fade-up">
+        <div class="membership-mark">✦ I</div>
+        <div class="membership-right">
+          <div class="membership-name">Your Provider</div>
+          <p class="membership-desc">Society members do not book with whichever provider is available. They have a provider, one person who knows their face, their history, and their goals, and is consulted before anything changes.</p>
+        </div>
+      </div>
+      <div class="membership-item fade-up d1">
+        <div class="membership-mark">✦ II</div>
+        <div class="membership-right">
+          <div class="membership-name">Sustained Refinement</div>
+          <p class="membership-desc">Preferred rates across all treatments and the boutique, because ongoing care should be designed around longevity, not limited by the cost of consistency.</p>
+        </div>
+      </div>
+      <div class="membership-item fade-up d2">
+        <div class="membership-mark">✦ III</div>
+        <div class="membership-right">
+          <div class="membership-name">The Quarterly Study</div>
+          <p class="membership-desc">Four times a year, your provider sets aside time not to treat you, but to look at your face and consider what it needs. The assessment is unhurried. The recommendations are honest.</p>
+        </div>
+      </div>
+      <div class="membership-item fade-up">
+        <div class="membership-mark">✦ IV</div>
+        <div class="membership-right">
+          <div class="membership-name">The Annual Portrait</div>
+          <p class="membership-desc">Once a year, your provider composes a written record of your skin, where it is, what changed, and where it is heading. A single document that belongs only to you. Your history with Céleste.</p>
+        </div>
+      </div>
+      <div class="membership-item fade-up d1">
+        <div class="membership-mark">✦ V</div>
+        <div class="membership-right">
+          <div class="membership-name">Private Evenings</div>
+          <p class="membership-desc">Invitations to intimate gatherings at Céleste, private evenings for Society members, hosted around new approaches, seasonal conversations, and the kind of discourse that requires a small room and people who care.</p>
+        </div>
+      </div>
+      <div class="membership-item fade-up d2">
+        <div class="membership-mark">✦ VI</div>
+        <div class="membership-right">
+          <div class="membership-name">First Knowledge</div>
+          <p class="membership-desc">When new protocols arrive at Céleste, Society members encounter them first, not as subjects, but as trusted clients whose response shapes how we offer them to others.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOCIETY LONG VIEW -->
+    <section class="society-longview">
+      <div class="society-longview-inner">
+        <span class="society-longview-eyebrow">The Long View</span>
+        <h2 class="society-longview-title">What a relationship looks<br>like over <em>time.</em></h2>
+        <div class="society-longview-years">
+          <div class="society-longview-year fade-up">
+            <span class="society-longview-year-num">Year One</span>
+            <p class="society-longview-year-desc">Your provider learns the language of your face. She studies how it moves, how it holds light, how it changes across seasons. The first year is the study, and it is the most important one.</p>
+          </div>
+          <div class="society-longview-year fade-up d1">
+            <span class="society-longview-year-num">Year Three</span>
+            <p class="society-longview-year-desc">The recommendations come faster. Your provider knows, before you sit down, what the face has been doing since your last visit. The plan has a depth that a new client relationship cannot replicate.</p>
+          </div>
+          <div class="society-longview-year fade-up d2">
+            <span class="society-longview-year-num">Year Five and Beyond</span>
+            <p class="society-longview-year-desc">The finest Society clients rarely need to book. Their provider reaches out. The care has become instinctive, and the results speak for themselves in ways that are never explained.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="membership-form-wrap">
+      <div class="membership-form-left">
+        <h2 class="membership-form-title">Begin the <em>Conversation</em></h2>
+        <p class="membership-form-note">Society membership begins with a conversation, not a form. Share your details and we will reach out personally to understand whether this is the right moment for both of us. We accept a limited number of new members each season.</p>
+        <div class="membership-contact-detail">
+          <div class="membership-contact-label">Phone</div>
+          <div class="membership-contact-value">(310) 555-0180</div>
+        </div>
+        <div class="membership-contact-detail">
+          <div class="membership-contact-label">Email</div>
+          <div class="membership-contact-value">society@celesteaesthetics.com</div>
+        </div>
+        <div class="membership-contact-detail">
+          <div class="membership-contact-label">Hours</div>
+          <div class="membership-contact-value">Mon-Fri 9am-6pm<br>Sat 10am-4pm</div>
+        </div>
+      </div>
+      <div class="membership-form-right">
+        <form id="bookingForm" class="mem-form">
+          <div class="mem-form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" placeholder="Your name" required/>
+          </div>
+          <div class="mem-form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="Your email" required/>
+          </div>
+          <div class="mem-form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" class="form-input" placeholder="Your number"/>
+          </div>
+          <div class="mem-form-group">
+            <label class="form-label">What would you like us to know before we speak?</label>
+            <textarea class="form-textarea" placeholder="Share what feels relevant, we will read it carefully." style="height:120px"></textarea>
+          </div>
+          <button type="submit" class="form-submit">Begin the Conversation</button>
+          <p class="form-privacy">We respond to every inquiry personally. Your information is never shared.</p>
+        </form>
+      </div>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <a href="index.html" class="footer-logo-text">Céleste</a>
+    <nav class="footer-nav">
+      <a href="services.html">Treatments</a>
+      <a href="about.html">Why Céleste</a>
+      <a href="results.html">Patient Journey</a>
+      <a href="contact.html">The Atelier</a>
+      <a href="booking.html">The Society</a>
+    </nav>
+    <span class="footer-copy">© 2025 Céleste</span>
+  </footer>
+
+  <script src="shared.js"></script>
+</body>
+</html>

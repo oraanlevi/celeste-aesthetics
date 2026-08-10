@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amélie Beaumont | CÉLESTE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    body { background: #ffffff; }
+    .provider-hero { padding: 0 !important;
+      position: relative;
+      height: 52vh; min-height: 320px; max-height: 500px;
+      overflow: hidden;
+    }
+    .provider-hero-img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center;
+      display: block;
+    }
+    .provider-hero-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.12);
+    }
+    .provider-hero-content {
+      padding: 40px 80px 48px;
+      background: #ffffff;
+    }
+    .provider-hero-role {
+      font-family: 'Manrope', sans-serif; font-size: 9px; letter-spacing: 0.45em;
+      text-transform: uppercase; color: #C8A97A; margin-bottom: 16px; display: block;
+    }
+    .provider-hero-name {
+      font-family: 'Cormorant Garamond', serif; font-size: clamp(48px, 7vw, 88px);
+      font-weight: 300; color: #0F0F0F; line-height: 1;
+    }
+    .provider-body-section {
+      max-width: 960px; margin: 0 auto; padding: 60px 56px 100px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+    }
+    .provider-section-label {
+      font-family: 'Manrope', sans-serif; font-size: 9px; letter-spacing: 0.45em;
+      text-transform: uppercase; color: #C8A97A; margin-bottom: 24px; display: block;
+    }
+    .provider-bio-text {
+      font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 300;
+      color: #3A332C; line-height: 1.9; margin-bottom: 40px;
+    }
+    .provider-book-btn {
+      display: inline-block; font-family: 'Manrope', sans-serif; font-size: 10px;
+      font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase;
+      background: #0F0F0F; color: #F8F7F0; padding: 16px 40px; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .provider-book-btn:hover { background: #C8A97A; }
+    .provider-specialties { list-style: none; margin-bottom: 48px; }
+    .provider-specialties li {
+      font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 300;
+      color: #0F0F0F; padding: 14px 0 14px 20px;
+      border-bottom: 1px solid #F0EDE3;
+      border-left: 1px solid #C8A97A; margin-left: 0; padding-left: 20px;
+      position: relative;
+    }
+    .provider-specialties li:first-child { border-top: 1px solid #F0EDE3; }
+    .provider-cred-text {
+      font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 300;
+      color: #6B5F54; line-height: 1.8;
+    }
+    .provider-divider {
+      max-width: 960px; margin: 0 auto 0; border: none;
+      border-top: 1px solid #E6E0D4;
+    }
+    @media(max-width: 768px) {
+      .provider-hero-content { left: 24px; bottom: 48px; }
+      .provider-body-section { grid-template-columns: 1fr; padding: 60px 24px; gap: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo">CÉLESTE</a>
+    <ul class="nav-links">
+      <li><a href="services.html">Treatments</a></li>
+      <li><a href="about.html">Why CÉLESTE</a></li>
+      <li><a href="results.html">Patient Journey</a></li>
+      <li><a href="contact.html">The Atelier</a></li>
+    </ul>
+    <a href="schedule.html" class="nav-btn">Book Now</a>
+    <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="services.html">Treatments</a>
+    <a href="about.html">Why CÉLESTE</a>
+    <a href="results.html">Patient Journey</a>
+    <a href="contact.html">The Atelier</a>
+    <a href="schedule.html" class="mobile-book">Book an Appointment</a>
+  </div>
+
+  <section class="provider-hero">
+    <img src="banner.png" alt="Amélie Beaumont" class="provider-hero-img" />
+    <div class="provider-hero-overlay"></div>
+  </section>
+    <div class="provider-hero-content">
+      <span class="provider-hero-role">Wellness Consultant</span>
+      <h1 class="provider-hero-name">Amélie Beaumont</h1>
+    </div>
+
+
+  <div class="provider-body-section">
+    <div class="provider-left">
+      <span class="provider-section-label">About</span>
+      <p class="provider-bio-text">Amélie brings a holistic lens to aesthetic medicine. As Wellness Consultant, she works with clients to understand the full picture, lifestyle, stress, and long-term goals, and builds treatment plans that address beauty with depth and intention. Her consultations are known for their clarity, warmth, and thoroughness.</p>
+      <a href="schedule.html" class="provider-book-btn">Book with Amélie</a>
+    </div>
+    <div class="provider-right">
+      <span class="provider-section-label">Specialties</span>
+      <ul class="provider-specialties">
+        <li>Personalized Treatment Planning</li>
+        <li>Long-Term Aesthetic Strategy</li>
+        <li>Wellness Integration</li>
+        <li>Client Care Coordination</li>
+        <li>New Patient Consultations</li>
+      </ul>
+      <span class="provider-section-label">Credentials</span>
+      <p class="provider-cred-text">Board-Certified Wellness Practitioner · Certified Health Coach · BSc, Nutrition &amp; Health Sciences</p>
+    </div>
+  </div>
+
+  <hr class="provider-divider" />
+
+  <footer class="footer">
+    <a href="index.html" class="footer-logo-text">Céleste</a>
+    <nav class="footer-nav">
+      <a href="services.html">Treatments</a>
+      <a href="about.html">Why Céleste</a>
+      <a href="results.html">Patient Journey</a>
+      <a href="contact.html">The Atelier</a>
+      <a href="booking.html">The Society</a>
+    </nav>
+    <span class="footer-copy">© 2025 Céleste</span>
+  </footer>
+
+  <script src="shared.js"></script>
+</body>
+</html>

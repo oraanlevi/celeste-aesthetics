@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Patient Journey | CÉLESTE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Manrope:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    .journey-page{
+      background:#ffffff;
+      padding:calc(var(--nav-h) + 120px) 0 100px;
+    }
+
+    /* ── HEADER ── */
+    .journey-header{
+      max-width:980px;margin:0 auto;padding:0 56px;
+    }
+    .journey-header-text{
+      margin-bottom:48px;
+      text-align:center;
+    }
+    .journey-intro{max-width:580px;margin-left:auto;margin-right:auto;}
+    .journey-label{
+      font-family:'Manrope',sans-serif;
+      font-size:9px;letter-spacing:0.45em;text-transform:uppercase;
+      color:#C8A97A;margin-bottom:16px;display:block;
+    }
+    .journey-title{
+      font-family:'Cormorant Garamond',serif;font-size:clamp(40px,5.5vw,68px);
+      font-weight:300;color:#0F0F0F;margin-bottom:20px;line-height:1.08;
+    }
+    .journey-title em{font-style:italic;color:#C8A97A}
+    .journey-intro{
+      font-family:'Manrope',sans-serif;font-size:13px;font-weight:300;
+      color:#3A332C;line-height:1.8;
+    }
+    .journey-img-pair{
+      display:grid;grid-template-columns:1fr 1fr;gap:8px;
+    }
+    .journey-img-panel{position:relative;}
+    .journey-img-panel img{
+      width:100%;height:auto;display:block;
+    }
+    .journey-img-panel-label{
+      position:absolute;bottom:12px;left:12px;
+      font-family:'Manrope',sans-serif;font-size:8px;letter-spacing:0.2em;
+      text-transform:uppercase;color:#fff;
+      background:rgba(15,15,15,0.4);padding:4px 8px;backdrop-filter:blur(4px);
+    }
+
+    /* ── EDITORIAL TIMELINE ── */
+    .journey-timeline{
+      margin:120px 0 0;
+    }
+    .journey-chapter{
+      display:grid;grid-template-columns:1fr 1fr;
+      min-height:560px;
+    }
+    .journey-chapter:nth-child(even) .journey-ch-img{order:2}
+    .journey-chapter:nth-child(even) .journey-ch-text{order:1}
+    .journey-ch-img{
+      position:relative;overflow:hidden;
+    }
+    .journey-ch-img img{
+      width:100%;height:100%;object-fit:cover;object-position:center;
+      display:block;
+      transition:transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .journey-chapter:hover .journey-ch-img img{transform:scale(1.03)}
+    .journey-ch-text{
+      display:flex;flex-direction:column;justify-content:center;
+      padding:80px 72px;position:relative;
+    }
+    .journey-ch-rule{
+      position:absolute;top:0;left:0;right:0;
+      height:1px;background:linear-gradient(to right,transparent,#C8A97A 30%,#C8A97A 70%,transparent);
+      opacity:0.4;
+    }
+    .journey-chapter:first-child .journey-ch-rule{display:none}
+    .journey-ch-num{
+      font-family:'Cormorant Garamond',serif;font-size:80px;font-weight:300;
+      color:#F0EDE8;line-height:1;margin-bottom:24px;
+      letter-spacing:-0.02em;user-select:none;
+    }
+    .journey-ch-label{
+      font-family:'Manrope',sans-serif;font-size:9px;letter-spacing:0.45em;
+      text-transform:uppercase;color:#C8A97A;margin-bottom:16px;display:block;
+    }
+    .journey-ch-name{
+      font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,38px);
+      font-weight:300;color:#0F0F0F;line-height:1.15;margin-bottom:24px;
+    }
+    .journey-ch-name em{font-style:italic;color:#C8A97A}
+    .journey-ch-divider{
+      width:32px;height:1px;background:#C8A97A;margin-bottom:24px;opacity:0.6;
+    }
+    .journey-ch-desc{
+      font-family:'Manrope',sans-serif;font-size:13px;font-weight:300;
+      color:#6B5F54;line-height:1.9;max-width:380px;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .journey-testi{
+      max-width:960px;margin:80px auto 0;padding:0 56px;
+    }
+    .journey-testi-title{
+      font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);
+      font-weight:300;color:#0F0F0F;margin-bottom:40px;line-height:1.1;
+    }
+    .journey-testi-title em{font-style:italic;color:#C8A97A}
+    .testi-list{display:flex;flex-direction:column;}
+    .testi-list-item{
+      display:flex;align-items:baseline;gap:48px;
+      padding:28px 0;border-bottom:1px solid #0F0F0F;
+    }
+    .testi-list-item:first-child{border-top:1px solid #0F0F0F}
+    .testi-list-name{
+      font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;
+      font-style:italic;color:#0F0F0F;flex-shrink:0;width:220px;
+    }
+    .testi-list-treatment{
+      font-family:'Manrope',sans-serif;font-size:9px;font-weight:400;
+      letter-spacing:0.25em;text-transform:uppercase;
+      color:#C8A97A;margin-top:4px;
+    }
+    .testi-list-body{
+      font-family:'Manrope',sans-serif;font-size:13px;font-weight:300;
+      color:#6B5F54;line-height:1.75;flex:1;
+    }
+
+    /* ── SOCIETY STRIP ── */
+    .society-strip{
+      background:linear-gradient(135deg,#16253A 0%,#1E3354 55%,#2C3A20 85%,#3A4A28 100%);
+      padding:100px 0;margin-top:100px;
+      position:relative;overflow:hidden;
+    }
+    .society-strip::before{
+      content:'';position:absolute;inset:0;
+      background:url('banner.png') center center/cover no-repeat;
+      opacity:0.08;
+    }
+    .society-strip-inner{
+      position:relative;z-index:1;
+      max-width:960px;margin:0 auto;padding:0 56px;
+      display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;
+    }
+    .society-strip-eyebrow{
+      font-family:'Manrope',sans-serif;font-size:9px;letter-spacing:0.45em;
+      text-transform:uppercase;color:rgba(200,169,122,0.6);margin-bottom:16px;display:block;
+    }
+    .society-strip-title{
+      font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4.5vw,58px);
+      font-weight:300;color:#F0E6D0;line-height:1.08;margin-bottom:24px;
+    }
+    .society-strip-title em{font-style:italic;color:#C8A97A}
+    .society-strip-desc{
+      font-family:'Manrope',sans-serif;font-size:13px;font-weight:300;
+      color:rgba(240,230,208,0.6);line-height:1.8;
+    }
+    .society-strip-right{}
+    .society-strip-benefits-label{
+      font-family:'Manrope',sans-serif;font-size:9px;letter-spacing:0.45em;
+      text-transform:uppercase;color:rgba(200,169,122,0.6);margin-bottom:24px;display:block;
+    }
+    .society-strip-benefits{
+      list-style:none;display:flex;flex-direction:column;
+    }
+    .society-strip-benefits li{
+      font-family:'Manrope',sans-serif;font-size:13px;font-weight:300;
+      color:rgba(240,230,208,0.75);
+      padding:16px 0;border-bottom:1px solid rgba(200,169,122,0.15);
+      display:flex;align-items:center;gap:16px;letter-spacing:0.04em;
+    }
+    .society-strip-benefits li:first-child{border-top:1px solid rgba(200,169,122,0.15)}
+    .society-strip-benefits li span{color:#C8A97A;font-size:10px;flex-shrink:0}
+
+    /* ── BEFORE & AFTER ── */
+    .ba-section{
+      max-width:960px;margin:100px auto 0;padding:0 56px;
+    }
+    .ba-title{
+      font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);
+      font-weight:300;color:#0F0F0F;line-height:1.1;margin-bottom:40px;
+    }
+    .ba-title em{font-style:italic;color:#C8A97A}
+    .ba-pair{
+      display:grid;grid-template-columns:1fr 1fr;gap:2px;
+    }
+    .ba-panel{position:relative;overflow:hidden;}
+    .ba-panel img{width:100%;height:auto;display:block;}
+    .ba-panel-placeholder{
+      width:100%;height:100%;min-height:300px;
+      background:linear-gradient(160deg,#E8E0D4 0%,#D8D0C4 100%);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    }
+    .ba-panel-placeholder-text{
+      font-family:'Manrope',sans-serif;font-size:11px;font-weight:300;
+      letter-spacing:0.2em;text-transform:uppercase;color:#9A8E84;
+    }
+    .ba-panel-label{
+      position:absolute;bottom:12px;left:12px;
+      font-family:'Manrope',sans-serif;font-size:8px;letter-spacing:0.2em;
+      text-transform:uppercase;color:#fff;
+      background:rgba(15,15,15,0.4);padding:4px 8px;backdrop-filter:blur(4px);
+    }
+    .ba-disclaimer{
+      font-family:'Manrope',sans-serif;font-size:11px;font-weight:300;
+      color:#B8AC9E;line-height:1.7;margin-top:24px;
+      padding-left:16px;border-left:1px solid #E6E0D4;
+    }
+
+    /* ── RESULTS TIMELINE ── */
+    .timeline-section{
+      max-width:960px;margin:100px auto 0;padding:0 56px;
+    }
+    .timeline-title{
+      font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);
+      font-weight:300;color:#0F0F0F;margin-bottom:12px;line-height:1.1;
+    }
+    .timeline-title em{font-style:italic;color:#C8A97A}
+    .timeline-sub{
+      font-family:'Manrope',sans-serif;font-size:13px;font-weight:300;
+      color:#6B5F54;line-height:1.8;margin-bottom:56px;max-width:520px;
+    }
+    .timeline-track{
+      display:grid;grid-template-columns:repeat(4,1fr);
+      position:relative;
+    }
+    .timeline-track::before{
+      content:'';position:absolute;top:28px;left:0;right:0;
+      height:1px;background:#E6E0D4;z-index:0;
+    }
+    .timeline-point{
+      display:flex;flex-direction:column;align-items:center;
+      text-align:center;padding:0 12px;position:relative;z-index:1;
+    }
+    .timeline-dot{
+      width:56px;height:56px;border-radius:50%;
+      border:1px solid #C8A97A;background:#fff;
+      display:flex;align-items:center;justify-content:center;
+      font-family:'Manrope',sans-serif;font-size:9px;letter-spacing:0.1em;
+      color:#C8A97A;margin-bottom:20px;flex-shrink:0;
+    }
+    .timeline-when{
+      font-family:'Manrope',sans-serif;font-size:9px;letter-spacing:0.3em;
+      text-transform:uppercase;color:#C8A97A;margin-bottom:8px;
+    }
+    .timeline-event{
+      font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;
+      font-style:italic;color:#0F0F0F;margin-bottom:8px;line-height:1.2;
+    }
+    .timeline-detail{
+      font-family:'Manrope',sans-serif;font-size:11px;font-weight:300;
+      color:#9A8E84;line-height:1.6;
+    }
+
+    @media(max-width:768px){
+      .journey-header{padding:0 24px}
+      .journey-img-pair{grid-template-columns:1fr 1fr}
+      .journey-testi,.ba-section,.timeline-section{padding:0 24px}
+      .testi-list-item{flex-direction:column;gap:12px}
+      .testi-list-name{width:auto}
+      .society-strip-inner{grid-template-columns:1fr;padding:0 24px;gap:48px}
+      .ba-pair{grid-template-columns:1fr}
+      .timeline-track{grid-template-columns:1fr 1fr;gap:40px}
+      .timeline-track::before{display:none}
+      .journey-chapter{grid-template-columns:1fr}
+      .journey-chapter:nth-child(even) .journey-ch-img{order:0}
+      .journey-chapter:nth-child(even) .journey-ch-text{order:1}
+      .journey-ch-img{min-height:320px}
+      .journey-ch-text{padding:48px 24px}
+      .journey-ch-num{font-size:56px}
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo">CÉLESTE</a>
+    <ul class="nav-links">
+      <li><a href="services.html">Treatments</a></li>
+      <li><a href="about.html">Why CÉLESTE</a></li>
+      <li><a href="results.html" style="color:var(--mocha)">Patient Journey</a></li>
+      <li><a href="contact.html">The Atelier</a></li>
+    </ul>
+    <a href="schedule.html" class="nav-btn">Book Now</a>
+    <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="services.html">Treatments</a>
+    <a href="about.html">Why CÉLESTE</a>
+    <a href="results.html">Patient Journey</a>
+    <a href="contact.html">The Atelier</a>
+    <a href="schedule.html" class="mobile-book">Book a Consultation</a>
+  </div>
+
+  <section class="journey-page">
+
+    <div class="journey-header">
+      <div class="journey-header-text">
+        <span class="journey-label">Patient Journey</span>
+        <h1 class="journey-title">A journey as considered<br>as <em>you are.</em></h1>
+        <p class="journey-intro">At Céleste, we do not offer treatments. We undertake a study. Each step is deliberate: observation before recommendation, restraint before intervention, and follow-through long after the appointment ends.</p>
+      </div>
+      <div class="journey-img-pair">
+        <div class="journey-img-panel">
+          <img src="before.png" alt="Before"/>
+          <span class="journey-img-panel-label">Before</span>
+        </div>
+        <div class="journey-img-panel">
+          <img src="after.png" alt="After"/>
+          <span class="journey-img-panel-label">After</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="journey-timeline">
+
+      <div class="journey-chapter fade-up">
+        <div class="journey-ch-img">
+          <img src="room.png" alt="Consultation"/>
+        </div>
+        <div class="journey-ch-text">
+          <div class="journey-ch-rule"></div>
+          <div class="journey-ch-num">01</div>
+          <span class="journey-ch-label">L'Étude Begins</span>
+          <h2 class="journey-ch-name">Complimentary<br><em>Consultation</em></h2>
+          <div class="journey-ch-divider"></div>
+          <p class="journey-ch-desc">Before any treatment is discussed, your face is studied. Our Medical Director takes 60 minutes simply to observe, your proportions, your expressions, your skin's particular quality of light. The consultation has no agenda except understanding. Nothing is recommended at this appointment.</p>
+        </div>
+      </div>
+
+      <div class="journey-chapter fade-up">
+        <div class="journey-ch-img">
+          <img src="products.png" alt="Treatment Plan"/>
+        </div>
+        <div class="journey-ch-text">
+          <div class="journey-ch-rule"></div>
+          <div class="journey-ch-num">02</div>
+          <span class="journey-ch-label">The Conclusion</span>
+          <h2 class="journey-ch-name">Personalized<br><em>Treatment Plan</em></h2>
+          <div class="journey-ch-divider"></div>
+          <p class="journey-ch-desc">The treatment plan is not assembled from a menu. It is the conclusion of the study, a considered response to what we observed. Every recommendation is earned, not offered. Every sequence is deliberate.</p>
+        </div>
+      </div>
+
+      <div class="journey-chapter fade-up">
+        <div class="journey-ch-img">
+          <img src="inside.png" alt="Your Treatment"/>
+        </div>
+        <div class="journey-ch-text">
+          <div class="journey-ch-rule"></div>
+          <div class="journey-ch-num">03</div>
+          <span class="journey-ch-label">The Experience</span>
+          <h2 class="journey-ch-name">Your<br><em>Treatment</em></h2>
+          <div class="journey-ch-divider"></div>
+          <p class="journey-ch-desc">Treatments are performed in our private suites by providers who have earned the right to work at this pace, unhurried, precise, and never performing efficiency at the expense of care. We stop when the face asks us to.</p>
+        </div>
+      </div>
+
+      <div class="journey-chapter fade-up">
+        <div class="journey-ch-img">
+          <img src="girlview.png" alt="Aftercare"/>
+        </div>
+        <div class="journey-ch-text">
+          <div class="journey-ch-rule"></div>
+          <div class="journey-ch-num">04</div>
+          <span class="journey-ch-label">Continued Care</span>
+          <h2 class="journey-ch-name">Aftercare &<br><em>Follow‑Up</em></h2>
+          <div class="journey-ch-divider"></div>
+          <p class="journey-ch-desc">The appointment does not end at the door. We stay with you through the days that follow, aftercare guidance, a complimentary follow-up, and an honest assessment of what was achieved and what, if anything, comes next.</p>
+        </div>
+      </div>
+
+      <div class="journey-chapter fade-up">
+        <div class="journey-ch-img">
+          <img src="spa.png" alt="Ongoing Partnership"/>
+        </div>
+        <div class="journey-ch-text">
+          <div class="journey-ch-rule"></div>
+          <div class="journey-ch-num">05</div>
+          <span class="journey-ch-label">The Relationship</span>
+          <h2 class="journey-ch-name">Ongoing<br><em>Partnership</em></h2>
+          <div class="journey-ch-divider"></div>
+          <p class="journey-ch-desc">The finest Céleste clients do not book appointments. They have a provider. One person who knows their face across years and seasons, and what is needed is understood before it is asked for.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RESULTS TIMELINE -->
+    <div class="timeline-section">
+      <h2 class="timeline-title">What to Expect, <em>Your Results Timeline</em></h2>
+      <p class="timeline-sub">Every treatment evolves beautifully over time. Here's what a typical injectable journey looks like from appointment to full result.</p>
+      <div class="timeline-track">
+        <div class="timeline-point fade-up">
+          <div class="timeline-dot">Day 1</div>
+          <div class="timeline-when">Immediately After</div>
+          <div class="timeline-event">Treatment Complete</div>
+          <div class="timeline-detail">Mild redness or swelling is normal and typically resolves within a few hours. Results are not yet visible.</div>
+        </div>
+        <div class="timeline-point fade-up d1">
+          <div class="timeline-dot">Day 3</div>
+          <div class="timeline-when">Early Days</div>
+          <div class="timeline-event">First Signs</div>
+          <div class="timeline-detail">Injectables begin to settle. Any initial swelling subsides and early softening of lines becomes visible.</div>
+        </div>
+        <div class="timeline-point fade-up d2">
+          <div class="timeline-dot">Week 2</div>
+          <div class="timeline-when">Peak Results</div>
+          <div class="timeline-event">Full Effect</div>
+          <div class="timeline-detail">The face has settled into its new state. What your provider intended is now visible, and, in the best work, unremarkable to everyone except you.</div>
+        </div>
+        <div class="timeline-point fade-up d3">
+          <div class="timeline-dot">Month 3</div>
+          <div class="timeline-when">Maintenance</div>
+          <div class="timeline-event">Follow-Up Visit</div>
+          <div class="timeline-detail">We schedule a complimentary review to assess longevity and determine whether a touch-up or next phase is appropriate.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="journey-testi">
+      <h2 class="journey-testi-title">Client <em>Stories</em></h2>
+      <div class="testi-list">
+        <div class="testi-list-item fade-up">
+          <div>
+            <div class="testi-list-name">Alexandra Chen</div>
+            <div class="testi-list-treatment">Botox &amp; Lip Filler</div>
+          </div>
+          <p class="testi-list-body">"The results feel like the best version of me, not someone else. I trusted the team completely and they delivered beyond what I imagined."</p>
+        </div>
+        <div class="testi-list-item fade-up d1">
+          <div>
+            <div class="testi-list-name">Jordan Park</div>
+            <div class="testi-list-treatment">Microneedling Series</div>
+          </div>
+          <p class="testi-list-body">"My skin is smoother than it's been in a decade. Three sessions in and I genuinely cannot believe the texture. Truly in a class of their own."</p>
+        </div>
+        <div class="testi-list-item fade-up d2">
+          <div>
+            <div class="testi-list-name">Lauren Nguyen</div>
+            <div class="testi-list-treatment">Lip Enhancement</div>
+          </div>
+          <p class="testi-list-body">"So natural, so me. I get compliments constantly and no one can place why I look so good. That's exactly what I wanted, and exactly what Céleste delivered."</p>
+        </div>
+        <div class="testi-list-item fade-up">
+          <div>
+            <div class="testi-list-name">Maya Rodriguez</div>
+            <div class="testi-list-treatment">Dermal Fillers</div>
+          </div>
+          <p class="testi-list-body">"Gentle, thorough, and genuinely beautiful results. The consultation alone was worth it, I left with a plan that finally made sense for my face."</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <a href="index.html" class="footer-logo-text">Céleste</a>
+    <nav class="footer-nav">
+      <a href="services.html">Treatments</a>
+      <a href="about.html">Why Céleste</a>
+      <a href="results.html">Patient Journey</a>
+      <a href="contact.html">The Atelier</a>
+      <a href="booking.html">The Society</a>
+    </nav>
+    <span class="footer-copy">© 2025 Céleste</span>
+  </footer>
+
+  <script src="shared.js"></script>
+</body>
+</html>
